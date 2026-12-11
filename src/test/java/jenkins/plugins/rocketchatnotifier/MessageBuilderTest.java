@@ -72,4 +72,13 @@ public class MessageBuilderTest {
     String msg = new MessageBuilder(this.notifier, this.build, true).getStatusMessage();
     assertThat(msg, is(MessageBuilder.END_STATUS_MESSAGE));
   }
+
+  @Test
+  public void shouldNotHtmlEscapeSpecialCharacters() throws Exception {
+    String url = "[Click here](http://www.example.com/?a=1&b=2&c=<3>)";
+    MessageBuilder builder = new MessageBuilder(this.notifier, this.build, false);
+    builder.append(url);
+    assertThat(builder.toString().endsWith(url), is(true));
+    assertThat(builder.toString().contains("&amp;"), is(false));
+  }
 }
