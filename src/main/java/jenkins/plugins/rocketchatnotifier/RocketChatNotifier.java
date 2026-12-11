@@ -25,6 +25,7 @@ import net.sf.json.JSONObject;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.jenkinsci.plugins.plaincredentials.StringCredentials;
+import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
@@ -459,6 +460,7 @@ public class RocketChatNotifier extends Notifier {
   }
 
   @Extension
+  @Symbol("rocketChatNotifier")
   public static class DescriptorImpl extends BuildStepDescriptor<Publisher> {
 
     private String rocketServerUrl;
