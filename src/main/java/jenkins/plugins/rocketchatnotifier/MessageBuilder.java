@@ -217,11 +217,11 @@ public class MessageBuilder {
     return Util.getTimeSpanString(backToNormalDuration);
   }
 
+  /**
+   * Rocket.Chat messages are Markdown, not HTML, so entities like <code>&amp;amp;</code> would be
+   * displayed literally and break e.g. links with query parameters. The text is passed unchanged.
+   */
   String escape(String string) {
-    string = string.replace("&", "&amp;");
-    string = string.replace("<", "&lt;");
-    string = string.replace(">", "&gt;");
-
     return string;
   }
 
