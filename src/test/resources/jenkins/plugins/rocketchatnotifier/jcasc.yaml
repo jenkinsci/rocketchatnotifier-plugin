@@ -1,0 +1,9 @@
+unclassified:
+  rocketChatNotifier:
+    rocketServerUrl: "https://rocket.example.com"
+    trustSSL: true
+    username: "jenkins-bot"
+    password: "s3cr3t"
+    channel: "#builds"
+    buildServerUrl: "https://jenkins.example.com/"
+    webhookTokenCredentialId: "rocket-webhook"
