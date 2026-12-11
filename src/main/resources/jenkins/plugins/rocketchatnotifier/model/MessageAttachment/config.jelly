@@ -44,6 +44,9 @@
     <f:entry field="videoUrl" title="video_url">
       <f:textbox/>
     </f:entry>
+    <f:entry title="fields">
+      <f:repeatableProperty field="fields" add="Add field" minimum="0"/>
+    </f:entry>
   </f:advanced>
   <div style="text-align: right">
     <f:repeatableDeleteButton/>

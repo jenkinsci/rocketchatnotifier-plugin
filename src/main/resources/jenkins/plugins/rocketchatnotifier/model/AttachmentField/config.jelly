@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+  <f:entry field="title" title="title">
+    <f:textbox/>
+  </f:entry>
+  <f:entry field="value" title="value">
+    <f:textbox/>
+  </f:entry>
+  <f:entry field="short" title="short">
+    <f:checkbox/>
+  </f:entry>
+  <div style="text-align: right">
+    <f:repeatableDeleteButton/>
+  </div>
+</j:jelly>

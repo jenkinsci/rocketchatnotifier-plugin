@@ -11,6 +11,9 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Map;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.equalTo;
@@ -65,5 +68,46 @@ class MessageAttachmentTest {
   void fromJSONWithRequiredFields() {
     MessageAttachment messageAttachment = new MessageAttachment("test");
     assertThat(MessageAttachment.fromJSON(JSONObject.fromObject(messageAttachment)), is(equalTo(messageAttachment)));
+  }
+
+  @Test
+  void fromJSONWithFields() {
+    MessageAttachment messageAttachment = new MessageAttachment("test");
+    AttachmentField first = new AttachmentField("Branch", "main");
+    first.setShort(true);
+    messageAttachment.setFields(Arrays.asList(first, new AttachmentField("Status", "SUCCESS")));
+    MessageAttachment parsed = MessageAttachment.fromJSON(JSONObject.fromObject(messageAttachment));
+    assertThat(parsed, is(equalTo(messageAttachment)));
+    assertThat(parsed.getFields().size(), is(2));
+  }
+
+  @Test
+  void convertToMapsContainsFieldsWithShortKey() {
+    MessageAttachment messageAttachment = new MessageAttachment("test");
+    AttachmentField field = new AttachmentField("Branch", "main");
+    field.setShort(true);
+    messageAttachment.setFields(Collections.singletonList(field));
+
+    List<Map<String, Object>> maps = MessageAttachment.convertMessageAttachmentsToMaps(Collections.singletonList(messageAttachment));
+
+    List<?> fields = (List<?>) maps.get(0).get("fields");
+    assertThat(fields.size(), is(1));
+    Map<?, ?> fieldMap = (Map<?, ?>) fields.get(0);
+    assertThat(fieldMap.get("title"), is((Object) "Branch"));
+    assertThat(fieldMap.get("value"), is((Object) "main"));
+    assertThat(fieldMap.get("short"), is((Object) Boolean.TRUE));
+    assertThat(fieldMap.size(), is(3));
+  }
+
+  @Test
+  void convertToMapsOmitsEmptyFieldsAndUnsetShort() {
+    MessageAttachment withoutFields = new MessageAttachment("test");
+    withoutFields.setFields(new ArrayList<>());
+    assertThat(MessageAttachment.convertMessageAttachmentsToMaps(Collections.singletonList(withoutFields)).get(0).containsKey("fields"), is(false));
+
+    MessageAttachment withField = new MessageAttachment("test");
+    withField.setFields(Collections.singletonList(new AttachmentField("a", "b")));
+    Map<?, ?> fieldMap = (Map<?, ?>) ((List<?>) MessageAttachment.convertMessageAttachmentsToMaps(Collections.singletonList(withField)).get(0).get("fields")).get(0);
+    assertThat(fieldMap.containsKey("short"), is(false));
   }
 }

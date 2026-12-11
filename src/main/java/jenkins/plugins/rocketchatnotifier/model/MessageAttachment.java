@@ -8,6 +8,7 @@ import hudson.Extension;
 import hudson.model.AbstractDescribableImpl;
 import hudson.model.Descriptor;
 import jenkins.plugins.rocketchatnotifier.utils.IgnoreInheritedIntrospector;
+import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
@@ -50,6 +51,7 @@ public class MessageAttachment extends AbstractDescribableImpl<MessageAttachment
   private String audioUrl;
   @JsonProperty("video_url")
   private String videoUrl;
+  private List<AttachmentField> fields;
 
   @DataBoundConstructor
   public MessageAttachment(String title) {
@@ -189,6 +191,14 @@ public class MessageAttachment extends AbstractDescribableImpl<MessageAttachment
     this.videoUrl = videoUrl;
   }
 
+  public List<AttachmentField> getFields() {
+    return fields;
+  }
+
+  @DataBoundSetter
+  public void setFields(final List<AttachmentField> fields) {
+    this.fields = fields == null || fields.isEmpty() ? null : new ArrayList<>(fields);
+  }
 
   public static MessageAttachment fromJSON(final JSONObject json) {
     final MessageAttachment attachment = new MessageAttachment(json.optString("title"));
@@ -205,6 +215,17 @@ public class MessageAttachment extends AbstractDescribableImpl<MessageAttachment
     attachment.setImageUrl(sanitizeEmptyStringtoNull(json.getString("imageUrl")));
     attachment.setAudioUrl(sanitizeEmptyStringtoNull(json.getString("audioUrl")));
     attachment.setVideoUrl(sanitizeEmptyStringtoNull(json.getString("videoUrl")));
+    final JSONArray fieldsJson = json.optJSONArray("fields");
+    if (fieldsJson != null) {
+      final List<AttachmentField> fields = new ArrayList<>();
+      for (int i = 0; i < fieldsJson.size(); i++) {
+        final JSONObject f = fieldsJson.getJSONObject(i);
+        final AttachmentField field = new AttachmentField(f.optString("title"), f.optString("value"));
+        field.setShort(f.optBoolean("short", false) || f.optBoolean("shortField", false));
+        fields.add(field);
+      }
+      attachment.setFields(fields);
+    }
     return attachment;
   }
 
@@ -244,13 +265,14 @@ public class MessageAttachment extends AbstractDescribableImpl<MessageAttachment
       Objects.equals(titleLinkDownload, that.titleLinkDownload) &&
       Objects.equals(imageUrl, that.imageUrl) &&
       Objects.equals(audioUrl, that.audioUrl) &&
-      Objects.equals(videoUrl, that.videoUrl);
+      Objects.equals(videoUrl, that.videoUrl) &&
+      Objects.equals(fields, that.fields);
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(color, text, ts, thumbUrl, messageLink, collapsed, authorName, title, authorLink, authorIcon, titleLink, titleLinkDownload, imageUrl, audioUrl, videoUrl);
+    return Objects.hash(color, text, ts, thumbUrl, messageLink, collapsed, authorName, title, authorLink, authorIcon, titleLink, titleLinkDownload, imageUrl, audioUrl, videoUrl, fields);
   }
 
   @Extension
