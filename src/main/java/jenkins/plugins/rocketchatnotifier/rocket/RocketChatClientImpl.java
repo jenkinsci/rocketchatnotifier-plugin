@@ -10,7 +10,6 @@ import jenkins.plugins.rocketchatnotifier.rocket.errorhandling.RocketClientExcep
 import kong.unirest.GetRequest;
 import kong.unirest.Unirest;
 import kong.unirest.UnirestException;
-import org.apache.commons.text.StringEscapeUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.IOException;
@@ -43,7 +42,7 @@ public class RocketChatClientImpl implements RocketChatClient {
    * @param password  of the user to authenticate with
    */
   public RocketChatClientImpl(String serverUrl, boolean trustSSL, String user, String password) throws RocketClientException {
-    this.callBuilder = new RocketChatClientCallBuilder(serverUrl, trustSSL, StringEscapeUtils.escapeJson(user), StringEscapeUtils.escapeJson(password));
+    this.callBuilder = new RocketChatClientCallBuilder(serverUrl, trustSSL, user, password);
   }
 
   /**
