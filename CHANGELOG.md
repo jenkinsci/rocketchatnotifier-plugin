@@ -1,3 +1,78 @@
+## [2.1.3](https://github.com/jenkinsci/rocketchatnotifier-plugin/compare/v2.1.2...v2.1.3) (2026-05-23)
+
+### Bug Fixes
+
+* **security:** Replace deprecated SSL with TLS ([231dfef](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/231dfef02c892826c5058c768d94475555a4d5f2))
+
+
+
+
+## [2.1.2](https://github.com/jenkinsci/rocketchatnotifier-plugin/compare/v2.0.0...v2.1.2) (2026-01-10)
+
+### Dependency Updates
+
+* **deps:** Bump org.jenkins-ci.plugins:plugin from 4.49 to 4.73 ([bd73ca4](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/bd73ca46511cc8c5023d852d8722b8c595c9d4d8))
+
+
+
+
+## [2.0.0](https://github.com/jenkinsci/rocketchatnotifier-plugin/compare/v1.5.2...v2.0.0) (2026-01-08)
+
+### Bug Fixes
+
+* Upgrade com.fasterxml.jackson.core:jackson-databind from 2.13.2.2 to 2.13.4.2 ([0fdfdf6](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/0fdfdf6732b563efc57ad4b0e6df297e5272f1f5))
+
+* Upgrade com.fasterxml.jackson.core:jackson-databind from 2.13.4.2 to 2.14.0 ([76093fc](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/76093fcef96e9b0ef501a2ef205550566f0fa2ac))
+
+* Upgrade com.fasterxml.jackson.core:jackson-databind from 2.14.0 to 2.15.0 ([7d160ed](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/7d160ed1e1a68df82b1f2fccfae2dd892278ac29))
+
+* Upgrade com.fasterxml.jackson.core:jackson-databind from 2.15.0 to 2.15.1 ([77a0619](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/77a0619fc3c8afd6fc2df7b92beb744987cc4bbc))
+
+* Upgrade com.fasterxml.jackson.core:jackson-databind from 2.15.1 to 2.15.2 ([20335e5](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/20335e5883a850efd46ed7190966ea9982ecbe3c))
+
+
+
+### Dependency Updates
+
+* **deps:** Bump gitflow-maven-plugin from 1.16.0 to 1.19.0 ([da52138](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/da52138cfa8eaa530b4f236c09d4f66c694638bd))
+
+* **deps:** Bump jna from 5.11.0 to 5.12.1 ([9ed325f](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/9ed325fe6bf526dce443728ab80f7540770a7dc3))
+
+* **deps:** Bump jackson-databind from 2.13.3 to 2.13.4.2 ([50e6091](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/50e609180670af765963e2606c68a21e75e17e70))
+
+* **deps:** Bump maven-site-plugin from 3.11.0 to 3.12.1 ([e88dda6](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/e88dda65ea0e60e3adfdc6c39fc89c445c90b186))
+
+* **deps:** Bump plugin from 4.37 to 4.49 ([b29bb86](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/b29bb8661efdd6ab26af2a0dff21273add875385))
+
+* **deps:** Bump jackson-databind from 2.13.4.2 to 2.14.0 ([3e691fc](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/3e691fc886f7fe379c1c9e1cc98bb6266bc1f085))
+
+* **deps:** Bump httpclient from 4.5.13 to 4.5.14 ([95fa876](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/95fa87639962ddddd9195c7cfe3dd5ffe6bd0a5c))
+
+* **deps:** Bump gitflow-maven-plugin from 1.19.0 to 1.20.0 ([6414015](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/64140154340001741c093eb6a5c2bd8007b59526))
+
+* **deps:** Bump maven-release-plugin from 2.5.3 to 3.0.1 ([c42fd21](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/c42fd215913600b6474561b04a351d01e82e2e16))
+
+* **deps:** Bump jackson-databind from 2.14.0 to 2.15.2 ([651bbd9](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/651bbd9d1985009b53898af7e33687e06980935f))
+
+* **deps:** Bump bom-2.289.x ([259af93](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/259af939b3b6462ae30f7623cd47fd3c6906f4cf))
+
+* **deps:** Bump com.amashchenko.maven.plugin:gitflow-maven-plugin ([af1313c](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/af1313c2796bbf777af89c21f03cb2ba6676158d))
+
+* **deps:** Bump com.fasterxml.jackson.core:jackson-databind ([f588c7d](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/f588c7da725f95ffb55c01fb3595b66bb57f0d2d))
+
+* **deps:** Bump Jenkins version ([fbb1a63](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/fbb1a6307fb5bf24072b8ec28f0857cc02da1dbc))
+
+
+
+### Features
+
+* **Jenkins:** Use latest LTS version and update Tools BOM ([0b2c859](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/0b2c859f56a5dbc1a56fbae1296a7b284bcf22be))
+
+* **Upgrade:** Major upgrades of plugins ([89559aa](https://github.com/jenkinsci/rocketchatnotifier-plugin/commit/89559aa3268e015b8338b5298e66be84ccffb88a))
+
+
+
+
 # [1.5.2](https://github.com/jenkinsci/rocketchatnotifier-plugin/compare/v1.5.1...v1.5.2) (2022-06-07)
 
 
